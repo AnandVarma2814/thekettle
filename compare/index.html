@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Kettle: photos vs. animated</title>
+<style>
+  body { margin:0; background:#111318; color:#eee; font:16px/1.45 system-ui, sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { font-size:26px; margin:0 0 6px; } h2 { font-size:20px; margin:36px 0 4px; }
+  p { color:#b8bcc6; margin:4px 0 14px; }
+  .pair { display:flex; gap:18px; flex-wrap:wrap; }
+  figure { margin:0; flex:1 1 300px; }
+  figcaption { font-weight:700; margin-bottom:6px; }
+  figcaption span { font-weight:400; color:#9aa0ab; }
+  video { width:100%; max-height:80vh; background:#000; border-radius:12px; }
+  .new { color:#FFD60A; }
+  button { margin-top:10px; padding:10px 18px; border:0; border-radius:8px; background:#FFD60A; color:#111; font-weight:700; cursor:pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Kettle: photos vs. animated</h1>
+  <p>The same story and script, side by side. Left: the video as published (photos and stock pictures, Polly voice).
+     Right: an animated re-make (HyperFrames, open-source Kokoro voice). Press "Play both" to start them together.</p>
+
+  <h2>Today 7 AM: GTA VI's big box of nothing</h2>
+  <div class="pair">
+    <figure><figcaption>Before <span>as published</span></figcaption><video id="gta-a" src="gta-before.mp4" controls playsinline preload="metadata"></video></figure>
+    <figure><figcaption class="new">After <span>animated</span></figcaption><video id="gta-b" src="gta-after.mp4" controls playsinline preload="metadata"></video></figure>
+  </div>
+  <button onclick="both('gta')">Play both</button>
+
+  <h2>Yesterday 7 PM: John Wayne Airport name removed by supervisors</h2>
+  <div class="pair">
+    <figure><figcaption>Before <span>as published</span></figcaption><video id="jwa-a" src="jwa-before.mp4" controls playsinline preload="metadata"></video></figure>
+    <figure><figcaption class="new">After <span>animated</span></figcaption><video id="jwa-b" src="jwa-after.mp4" controls playsinline preload="metadata"></video></figure>
+  </div>
+  <button onclick="both('jwa')">Play both</button>
+</main>
+<script>
+  function both(id) {
+    const a = document.getElementById(id + '-a'), b = document.getElementById(id + '-b');
+    a.currentTime = 0; b.currentTime = 0; b.muted = true; a.muted = false; a.play(); b.play();
+  }
+</script>
+</body>
+</html>
